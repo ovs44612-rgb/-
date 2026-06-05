@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВСП — Військова Служба Правопорядку</title>
+    <style>
+        :root {
+            --primary-gold: #ffd700;
+            --army-blue: #0057b7;
+            --dark-bg: #0b0f0c; 
+            --card-bg: rgba(20, 26, 22, 0.8);
+            --success-green: #2ecc71;
+            --danger-red: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #0b0f0c 0%, #131c16 50%, #0b0f0c 100%);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .top-nav {
+            width: 100%;
+            background-color: rgba(15, 20, 17, 0.95);
+            border-bottom: 3px solid var(--army-blue);
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-link-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-gold) 0%, #ccac00 100%);
+            color: #000000;
+            text-decoration: none; 
+            padding: 10px 20px;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .nav-link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            background: #ffffff;
+            color: var(--army-blue);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .title-block {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 0 10px 0;
+            background: linear-gradient(to right, #ffffff, var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .section-subtitle {
+            font-size: 1.5rem;
+            color: #ff4a4a;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px rgba(255, 74, 74, 0.3);
+            margin-top: 10px;
+        }
+
+        /* КРУТА АНІМАЦІЯ ПОЯВИ БЛОКІВ */
+        .fact-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 60px;
+            gap: 40px;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: slideFadeIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes slideFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Почергова поява блоків один за одним */
+        .fact-row:nth-child(1) { animation-delay: 0.1s; }
+        .fact-row:nth-child(2) { animation-delay: 0.3s; }
+        .fact-row:nth-child(3) { animation-delay: 0.5s; }
+        .fact-row:nth-child(4) { animation-delay: 0.7s; }
+
+        .fact-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* ЕФЕКТИ ПРИ НАВЕДЕННІ НА ТЕКСТОВІ КАРТКИ */
+        .fact-text-card {
+            flex: 1;
+            background: var(--card-bg);
+            border-left: 5px solid var(--army-blue);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+        }
+
+        .fact-text-card:hover {
+            transform: scale(1.02) translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 87, 183, 0.25);
+        }
+
+        .fact-row:nth-child(even) .fact-text-card {
+            border-left: none;
+            border-right: 5px solid var(--primary-gold);
+        }
+        
+        .fact-row:nth-child(even) .fact-text-card:hover {
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.15);
+        }
+
+        .fact-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(0, 87, 183, 0.2);
+            border: 1px solid var(--army-blue);
+            border-radius: 4px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: #79b2ff;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .fact-text-card h2 {
+            margin: 0 0 15px 0;
+            font-size: 1.8rem;
+        }
+
+        .fact-text-card p {
+            margin: 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #d1d1d1;
+        }
+
+        /* ЕФЕКТИ ПРИ НАВЕДЕННІ НА ЗОБРАЖЕННЯ */
+        .fact-media {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+
+        .fact-media:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+
+        .fact-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(to top, rgba(0, 87, 183, 0.15), transparent);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .btn-panel {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            cursor: pointer;
+            border: none;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 8px;
+            color: #fff;
+            transition: all 0.3s;
+        }
+
+        .btn-primary { background: linear-gradient(135deg, #ff003c 0%, #990024 100%); box-shadow: 0 5px 25px rgba(255, 0, 60, 0.4); }
+        .btn-secondary { background: linear-gradient(135deg, #0057b7 0%, #003a7a 100%); box-shadow: 0 5px 25px rgba(0, 87, 183, 0.4); }
+        .cta-btn:hover { transform: scale(1.05); background: #fff; color: #000; }
+
+        .form-container {
+            display: none;
+            max-width: 700px;
+            margin: 30px auto;
+            background: rgba(15, 22, 18, 0.98);
+            border: 2px solid var(--primary-gold);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: left;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.9);
+            animation: slideFadeIn 0.4s ease forwards;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; text-transform: uppercase; color: var(--primary-gold); }
+        .form-group input { width: 100%; padding: 12px; background: #0d120f; border: 1px solid #2e3d34; border-radius: 6px; color: #fff; font-size: 16px; box-sizing: border-box; }
+
+        .raport-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #111612;
+        }
+
+        .raport-table th, .raport-table td { border: 1px solid #2e3d34; padding: 12px; text-align: left; }
+        .raport-table th { background-color: var(--army-blue); color: white; text-transform: uppercase; font-size: 12px; }
+
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; text-transform: uppercase; display: inline-block; }
+        .status-pending { background: #f39c12; color: #000; }
+        .status-approved { background: var(--success-green); color: #000; }
+        .status-rejected { background: var(--danger-red); color: #fff; }
+        
+        .rejection-reason { display: block; font-size: 11px; color: #ff8888; margin-top: 5px; font-style: italic; max-width: 250px; word-wrap: break-word; }
+        .admin-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+        .admin-actions button { padding: 6px 12px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-approve { background: var(--success-green); color: #000; }
+        .btn-reject { background: var(--danger-red); color: #fff; }
+        .btn-copy { background: #34495e; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <div class="nav-left">
+            <span onclick="openTab('main')" class="nav-link-btn">Головна</span>
+            <span onclick="openTab('raports')" class="nav-link-btn">Список Рапортів</span>
+            <span onclick="promptAdmin()" class="nav-link-btn" style="background: #ff4a4a; color:#fff;">Панель ВСП</span>
+        </div>
+        <div class="nav-right">
+            <a href="https://forum.ukraine-gta.com.ua/forums/%D0%97%D0%B1%D1%80%D0%BE%D0%B9%D0%BD%D1%96-%D0%A1%D0%B8%D0%BB%D0%B8-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8.22/" target="_blank" class="nav-link-btn">1. форум ЗСУ</a>
+            <a href="https://ukraine-gta.com.ua/uk/cabinet/index" target="_blank" class="nav-link-btn">2. кабінет</a>
+            <a href="https://forum.ukraine-gta.com.ua/" target="_blank" class="nav-link-btn">3. forum</a>
+        </div>
+    </div>
+
+    <div id="main-page" class="container">
+        <div class="title-block">
+            <h1 class="section-title">ЧОМУ САМЕ ВСП?</h1>
+            <div class="section-subtitle">ВСП СЛІДКУЄ ЗА ВАМИ!</div>
+        </div>
+
+        <div class="fact-row">
+            <div class="fact-text-card">
+                <div class="fact-badge">🛡️ СТАТУС</div>
+                <h2>Перший факт: Унікальна роль</h2>
+                <p>ВСП — єдиний підрозділ, що відповідає за дисципліну та правопорядок у війську. Вони — внутрішня поліція армії, яка контролює дотримання правил, розслідує порушення та забезпечує безпеку військових частин.</p>
+            </div>
+            <div class="fact-media">
+                <img src="vsp1.png.png" alt="Шикування ВСП">
+            </div>
+        </div>
+
+        <div class="fact-row">
+            <div class="fact-text-card">
+                <div class="fact-badge">⚡ ЗАХИСТ</div>
+                <h2>2 факт: Контроль і безпека</h2>
+                <p>На блокпостах та дорогах саме ВСП перевіряє документів, контролює рух техніки й не допускає проникнення сторонніх. Їхня уважність — гарантія, що ворог не зможе проникнути в тил.</p>
+            </div>
+            <div class="fact-media">
+                <img src="vsp2.png.png" alt="Блокпост ВСП">
+            </div>
+        </div>
+
+        <div class="fact-row">
+            <div class="fact-text-card">
+                <div class="fact-badge">⚖️ ЗАКОН</div>
+                <h2>3 факт: Чому саме ВСП?</h2>
+                <p>Армія без дисципліни — це хаос. ВСП створена для того, щоб кожен військовий знав: правила — це основа виживання. Вони допомагають командирам підтримувати порядок і роблять армію сильною.</p>
+            </div>
+            <div class="fact-media">
+                <img src="vsp3.png.png" alt="Військова база">
+            </div>
+        </div>
+
+        <div class="fact-row">
+            <div class="fact-text-card">
+                <div class="fact-badge">⚔️ ФРОНТ</div>
+                <h2>4 факт: ВСП на війні</h2>
+                <p>У бойових умовах ВСП супроводжує колони, охороняє тил, контролює пересування військових. Якщо десь виникає паніка чи безлад — саме вони відновлюють дисципліну.</p>
+            </div>
+            <div class="fact-media">
+                <img src="vsp4.png.png" alt="ВСП на позиціях">
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>ПРАГНЕШ БУТИ СЕРЕД НАЙКРАЩИХ?</h2>
+            <p>Приєднуйся до елітного підрозділу ВСП та отримай унікальний бойовий досвід, який під силу лише обраним.</p>
+            <div class="btn-panel">
+                <button class="cta-btn btn-primary" onclick="showForm()">Подати рапорт у ВСП</button>
+            </div>
+
+            <div class="form-container" id="anketaBlock">
+                <h3 style="color: var(--primary-gold); text-align:center; text-transform:uppercase; letter-spacing: 1px;">АНКЕТА КАНДИДАТА</h3>
+                <form id="vspForm">
+                    <div class="form-group">
+                        <label>[ІМ'Я, ПРІЗВИЩЕ]</label>
+                        <input type="text" id="inpName" placeholder="Введіть ваше ім'я та прізвище" required>
+                    </div>
+                    <div class="form-group">
+                        <label>[СКРІНШОТ ПОСВІДЧЕННЯ]</label>
+                        <input type="text" id="inpDoc" placeholder="Вставте посилання на скріншот (Imgur тощо)" required>
+                    </div>
+                    <div class="form-group">
+                        <label>[СКІЛЬКИ ВАМ РОКІВ]</label>
+                        <input type="number" id="inpAge" placeholder="15" required>
+                    </div>
+                    <div class="form-group">
+                        <label>[ВАШ ДІСКОРД]</label>
+                        <input type="text" id="inpDiscord" placeholder="діскорд" required>
+                    </div>
+                    <button type="submit" class="cta-btn btn-secondary" style="width: 100%;">НАДІСЛАТИ АНКЕТУ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="raports-page" class="container" style="display:none;">
+        <h2 class="section-title" style="font-size:2rem; text-align:center;">Подані рапорти (Перегляд)</h2>
+        <table class="raport-table">
+            <thead>
+                <tr>
+                    <th>ПІБ</th>
+                    <th>Посвідчення</th>
+                    <th>Вік</th>
+                    <th>Discord</th>
+                    <th>Статус рішення</th>
+                </tr>
+            </thead>
+            <tbody id="publicTableBody"></tbody>
+        </table>
+    </div>
+
+    <div id="admin-page" class="container" style="display:none;">
+        <h2 class="section-title" style="font-size:2rem; text-align:center; color:#ff4a4a;">Кабінет Командира ВСП</h2>
+        <p style="text-align:center;">Доступ дозволено для: <b>ovs44612@gmail.com</b></p>
+        
+        <table class="raport-table">
+            <thead>
+                <tr>
+                    <th>ПІБ</th>
+                    <th>Посвідчення</th>
+                    <th>Вік</th>
+                    <th>Discord</th>
+                    <th>Статус</th>
+                    <th>Дії командира</th>
+                </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+        </table>
+        <br>
+        <button onclick="clearAllData()" class="cta-btn btn-primary" style="padding: 8px 16px; font-size:12px;">Очистити всю базу рапортів</button>
+    </div>
+
+    <script>
+        if (!localStorage.getItem('vsp_raports')) {
+            localStorage.setItem('vsp_raports', JSON.stringify([]));
+        }
+
+        function openTab(tab) {
+            document.getElementById('main-page').style.display = tab === 'main' ? 'block' : 'none';
+            document.getElementById('raports-page').style.display = tab === 'raports' ? 'block' : 'none';
+            document.getElementById('admin-page').style.display = tab === 'admin' ? 'block' : 'none';
+            
+            if (tab === 'raports') renderPublicTable();
+            if (tab === 'admin') renderAdminTable();
+        }
+
+        function showForm() {
+            var block = document.getElementById('anketaBlock');
+            block.style.display = block.style.display === 'block' ? 'none' : 'block';
+        }
+
+        document.getElementById('vspForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const raports = JSON.parse(localStorage.getItem('vsp_raports'));
+            
+            const newRaport = {
+                id: Date.now(),
+                name: document.getElementById('inpName').value,
+                doc: document.getElementById('inpDoc').value,
+                age: document.getElementById('inpAge').value,
+                discord: document.getElementById('inpDiscord').value,
+                status: 'pending',
+                reason: '' 
+            };
+
+            raports.push(newRaport);
+            localStorage.setItem('vsp_raports', JSON.stringify(raports));
+
+            alert('Ваш рапорт зафіксовано в системі ВСП! Очікуйте на рішення.');
+            document.getElementById('vspForm').reset();
+            document.getElementById('anketaBlock').style.display = 'none';
+            openTab('raports');
+        });
+
+        function renderPublicTable() {
+            const raports = JSON.parse(localStorage.getItem('vsp_raports'));
+            const tbody = document.getElementById('publicTableBody');
+            tbody.innerHTML = '';
+
+            if(raports.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Наразі немає жодного поданого рапорту</td></tr>';
+                return;
+            }
+
+            raports.forEach(r => {
+                let statusTxt = 'В очікуванні';
+                let statusClass = 'status-pending';
+                let reasonHtml = '';
+
+                if(r.status === 'approved') { statusTxt = 'Схвалено'; statusClass = 'status-approved'; }
+                if(r.status === 'rejected') { 
+                    statusTxt = 'Відхилено'; 
+                    statusClass = 'status-rejected'; 
+                    if(r.reason) { reasonHtml = `<span class="rejection-reason">Причина: ${r.reason}</span>`; }
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><b>${r.name}</b></td>
+                        <td><a href="${r.doc}" target="_blank" style="color:var(--primary-gold); font-weight:bold;">📄 Переглянути посвідчення</a></td>
+                        <td>${r.age} років</td>
+                        <td>${r.discord}</td>
+                        <td>
+                            <span class="status-badge ${statusClass}">${statusTxt}</span>
+                            ${reasonHtml}
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function promptAdmin() {
+            const email = prompt("Введіть електронну пошту адміністратора ВСП:");
+            if (email === "ovs44612@gmail.com") {
+                openTab('admin');
+            } else if (email !== null) {
+                alert("Доступ заблоковано! Ви ввели невірну пошту.");
+            }
+        }
+
+        function renderAdminTable() {
+            const raports = JSON.parse(localStorage.getItem('vsp_raports'));
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+
+            if(raports.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Немає нових анкет для розгляду</td></tr>';
+                return;
+            }
+
+            raports.forEach(r => {
+                let statusTxt = 'В очікуванні';
+                let statusClass = 'status-pending';
+                let reasonHtml = '';
+
+                if(r.status === 'approved') { statusTxt = 'Схвалено'; statusClass = 'status-approved'; }
+                if(r.status === 'rejected') { 
+                    statusTxt = 'Відхилено'; 
+                    statusClass = 'status-rejected'; 
+                    if(r.reason) { reasonHtml = `<span class="rejection-reason">Причина: ${r.reason}</span>`; }
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><b>${r.name}</b></td>
+                        <td><a href="${r.doc}" target="_blank" style="color:var(--primary-gold); font-weight:bold;">📄 Відкрити фото</a></td>
+                        <td>${r.age}</td>
+                        <td>${r.discord}</td>
+                        <td>
+                            <span class="status-badge ${statusClass}">${statusTxt}</span>
+                            ${reasonHtml}
+                        </td>
+                        <td class="admin-actions">
+                            <button class="btn-approve" onclick="changeStatus(${r.id}, 'approved')">Схвалити</button>
+                            <button class="btn-reject" onclick="handleReject(${r.id})">Відхилити</button>
+                            <button class="btn-copy" onclick="copyLink('${r.doc}')">📋 Копіювати посилання</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function changeStatus(id, newStatus, reason = '') {
+            let raports = JSON.parse(localStorage.getItem('vsp_raports'));
+            raports = raports.map(r => {
+                if(r.id === id) { r.status = newStatus; r.reason = reason; }
+                return r;
+            });
+            localStorage.setItem('vsp_raports', JSON.stringify(raports));
+            renderAdminTable();
+        }
+
+        function handleReject(id) {
+            const reason = prompt("Введіть причину відмови:");
+            if (reason !== null) { changeStatus(id, 'rejected', reason); }
+        }
+
+        function copyLink(url) {
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Посилання на посвідчення успішно скопійовано в буфер обміну!');
+            }).catch(err => {
+                alert('Не вдалося скопіювати посилання автоматично.');
+            });
+        }
+
+        function clearAllData() {
+            if(confirm("Ви впевнені, що хочете видалити ВСІ рапорти?")) {
+                localStorage.setItem('vsp_raports', JSON.stringify([]));
+                renderAdminTable();
+            }
+        }
+    </script>
+</body>
+</html>
